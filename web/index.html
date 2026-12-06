@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Tire Check</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>🚗 AI Tire Check</h1>
+        <p>ระบบตรวจวิเคราะห์ความปลอดภัยยางรถยนต์</p>
+    </header>
+
+    <main class="container">
+
+        <section class="intro">
+            <h2>ตรวจสอบสภาพยางรถยนต์</h2>
+            <p>อัปโหลดภาพหรือถ่ายภาพยางเพื่อวิเคราะห์</p>
+        </section>
+
+        <!-- Upload Image -->
+        <section class="upload-box">
+
+            <label for="imageInput">
+                เลือกภาพหรือถ่ายภาพยางรถยนต์
+            </label>
+
+            <input
+                type="file"
+                id="imageInput"
+                accept="image/*"
+                capture="environment"
+            >
+
+            <img
+                id="preview"
+                alt="ภาพตัวอย่างยางรถยนต์"
+                style="display:none;"
+            >
+
+            <button id="scanButton" disabled>
+                🔍 เริ่มสแกนยาง
+            </button>
+
+        </section>
+
+        <!-- Error Message -->
+        <div id="errorMessage" class="error-message"
+             style="display:none;">
+        </div>
+
+        <!-- Result -->
+        <section id="result" class="result">
+
+            <div class="empty">
+                <h2>🔍</h2>
+                <p>กรุณาเลือกรูปภาพเพื่อเริ่มตรวจสอบ</p>
+            </div>
+
+        </section>
+
+        <!-- Demo Buttons -->
+        <section class="demo-section">
+
+            <h3>ทดลองผลลัพธ์จำลอง</h3>
+
+            <p>ใช้ทดสอบเว็บไซต์โดยไม่ต้องเชื่อมต่อ AI</p>
+
+            <div class="buttons">
+
+                <button class="green"
+                    onclick="loadMock('fake_green.json')">
+                    GREEN
+                </button>
+
+                <button class="yellow"
+                    onclick="loadMock('fake_yellow.json')">
+                    YELLOW
+                </button>
+
+                <button class="red"
+                    onclick="loadMock('fake_red.json')">
+                    RED
+                </button>
+
+            </div>
+
+        </section>
+
+        <p class="note">
+            ระบบต้นแบบ AI Tire Check สำหรับ Pre-Project
+        </p>
+
+    </main>
+
+    <footer>
+        AI Tire Check Demo
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

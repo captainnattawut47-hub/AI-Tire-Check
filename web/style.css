@@ -1,0 +1,325 @@
+/* =========================
+   AI TIRE CHECK - STYLE
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+/* HEADER */
+
+.header {
+    background: #0f172a;
+    color: white;
+    text-align: center;
+    padding: 28px 15px;
+}
+
+.header h1 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.header p {
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    width: 100%;
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+/* INTRO */
+
+.intro {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.intro h2 {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.intro p {
+    color: #64748b;
+}
+
+/* UPLOAD BOX */
+
+.upload-box {
+    background: white;
+    padding: 22px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px #00000010;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.upload-box label {
+    font-weight: bold;
+    font-size: 17px;
+}
+
+.upload-box input {
+    width: 100%;
+    padding: 12px;
+    border: 1px dashed #94a3b8;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+#preview {
+    width: 100%;
+    max-height: 350px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: #e2e8f0;
+}
+
+#scanButton {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#scanButton:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+/* RESULT */
+
+.result {
+    background: white;
+    padding: 22px;
+    border-radius: 15px;
+    min-height: 200px;
+    box-shadow: 0 4px 15px #00000010;
+}
+
+.empty {
+    text-align: center;
+    padding: 45px 10px;
+    color: #64748b;
+}
+
+/* STATUS */
+
+.status {
+    text-align: center;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.status h2 {
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+.status.green {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status.yellow {
+    background: #fef9c3;
+    color: #854d0e;
+}
+
+.status.red {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.status.unknown {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+/* SCORE */
+
+.score {
+    text-align: center;
+    font-size: 38px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.score small {
+    display: block;
+    font-size: 13px;
+    font-weight: normal;
+    color: #64748b;
+}
+
+/* INFORMATION */
+
+.info {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.info-card {
+    background: #f8fafc;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.info-card h3 {
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 5px;
+}
+
+.info-card p {
+    font-size: 19px;
+    font-weight: bold;
+}
+
+/* DEFECTS */
+
+.defects {
+    margin-top: 22px;
+}
+
+.defects h3 {
+    margin-bottom: 12px;
+}
+
+.defect-item {
+    background: #f8fafc;
+    padding: 13px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+/* ERROR */
+
+.error-message {
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+/* DEMO */
+
+.demo-section {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.demo-section h3 {
+    margin-bottom: 5px;
+}
+
+.demo-section p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.buttons button {
+    border: none;
+    padding: 13px 25px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.buttons .green {
+    background: #16a34a;
+    color: white;
+}
+
+.buttons .yellow {
+    background: #eab308;
+    color: #1e293b;
+}
+
+.buttons .red {
+    background: #dc2626;
+    color: white;
+}
+
+/* FOOTER */
+
+.note {
+    text-align: center;
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 25px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+}
+
+/* MOBILE */
+
+@media (max-width: 550px) {
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    .intro h2 {
+        font-size: 21px;
+    }
+
+    .container {
+        margin: 15px auto;
+    }
+
+    .info {
+        grid-template-columns: 1fr;
+    }
+
+    .buttons button {
+        flex: 1;
+        padding: 12px 15px;
+    }
+
+    .defect-item {
+        flex-direction: column;
+    }
+}
