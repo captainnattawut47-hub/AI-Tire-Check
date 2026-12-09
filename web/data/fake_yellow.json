@@ -1,0 +1,15 @@
+{
+  "defects": [
+    {
+      "type": "nail",
+      "confidence": 0.87
+    }
+  ],
+  "dot": {
+    "week": 25,
+    "year": 2023,
+    "age_years": 3.2
+  },
+  "safety_score": 72,
+  "level": "yellow"
+}

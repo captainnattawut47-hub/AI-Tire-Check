@@ -1,0 +1,301 @@
+
+/* =====================================
+   AI TIRE CHECK - LOGIN & REGISTER
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+/* HEADER */
+
+.login-header {
+    background: #10243a;
+    color: white;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    background: #1e40af;
+    border-radius: 12px;
+    font-size: 23px;
+}
+
+.brand h1 {
+    font-size: 19px;
+    letter-spacing: 1px;
+}
+
+.brand p {
+    color: #94a3b8;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.prototype-badge {
+    background: #1e3a5f;
+    color: #bfdbfe;
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* MAIN */
+
+.login-container {
+    min-height: calc(100vh - 81px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 18px;
+}
+
+/* LOGIN CARD */
+
+.login-card {
+    width: 100%;
+    max-width: 450px;
+    background: white;
+    padding: 38px;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 10px 35px #0f172a0d;
+}
+
+/* HEADING */
+
+.login-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-label {
+    color: #2563eb;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.login-heading h2 {
+    font-size: 27px;
+    margin: 12px 0 7px;
+}
+
+.login-heading p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* FORM */
+
+.form-group {
+    margin-bottom: 19px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    outline: none;
+    background: #f8fafc;
+    color: #1e293b;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.form-group input:focus {
+    border-color: #2563eb;
+    background: white;
+    box-shadow: 0 0 0 3px #2563eb15;
+}
+
+.form-group input::placeholder {
+    color: #94a3b8;
+}
+
+/* BUTTON */
+
+.primary-button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: #2563eb;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+    margin-top: 5px;
+}
+
+.primary-button:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+.primary-button:active {
+    transform: scale(0.99);
+}
+
+/* SWITCH LOGIN / REGISTER */
+
+.switch-text {
+    text-align: center;
+    margin-top: 23px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.switch-text button {
+    background: none;
+    border: none;
+    color: #2563eb;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.switch-text button:hover {
+    text-decoration: underline;
+}
+
+/* MESSAGE */
+
+.form-message {
+    margin-top: 18px;
+    padding: 12px;
+    border-radius: 9px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* ERROR MESSAGE - RED */
+
+.form-message.error {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+/* FOOTER */
+
+.login-footer {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 11px;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 20px;
+    margin-top: 27px;
+}
+
+/* HIDDEN */
+
+[hidden] {
+    display: none !important;
+}
+
+/* MOBILE */
+
+@media (max-width: 500px) {
+
+    .login-header {
+        padding: 15px 18px;
+    }
+
+    .brand h1 {
+        font-size: 16px;
+    }
+
+    .brand p {
+        font-size: 8px;
+    }
+
+    .prototype-badge {
+        font-size: 8px;
+        padding: 7px 9px;
+    }
+
+    .login-container {
+        padding: 22px 14px;
+    }
+
+    .login-card {
+        padding: 27px 20px;
+    }
+
+    .login-heading h2 {
+        font-size: 23px;
+    }
+}
+
+/* จัดตำแหน่งปุ่มแสดงรหัสผ่าน */
+
+
+    .password-wrapper {
+        position: relative;
+        width: 100%;
+}
+
+    .password-wrapper input {
+        width: 100%;
+        padding-right: 45px;
+}
+
+    .password-wrapper .toggle-password {
+        position: absolute !important;
+        top: 50% !important;
+        right: 10px !important;
+        transform: translateY(-50%) !important;
+
+        width: 32px;
+        height: 32px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 0;
+        margin: 0;
+
+        background: transparent;
+        border: none;
+        cursor: pointer;
+
+        font-size: 18px;
+}
+

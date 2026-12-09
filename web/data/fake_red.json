@@ -1,0 +1,19 @@
+{
+  "defects": [
+    {
+      "type": "bulge",
+      "confidence": 0.91
+    },
+    {
+      "type": "crack",
+      "confidence": 0.78
+    }
+  ],
+  "dot": {
+    "week": 8,
+    "year": 2018,
+    "age_years": 8.8
+  },
+  "safety_score": 28,
+  "level": "red"
+}

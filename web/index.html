@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#10243A">
+    <meta name="description" content="AI Tire Check ระบบต้นแบบตรวจสอบสภาพยางรถยนต์ด้วย AI">
+
+    <title>AI Tire Check | Smart Tire Inspection</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-inner">
+
+            <div class="brand">
+                <div class="brand-icon">🚗</div>
+
+                <div>
+                    <h1>AI TIRE CHECK</h1>
+                    <p>SMART TIRE INSPECTION SYSTEM</p>
+                </div>
+            </div>
+
+            <div class="demo-badge">
+                <span class="status-dot"></span>
+                PRE-PROJECT DEMO
+            </div>
+
+        </div>
+    </header>
+
+
+    <main class="container">
+
+        <!-- HERO -->
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <span class="eyebrow">
+                    INTELLIGENT AUTOMOTIVE TECHNOLOGY
+                </span>
+
+                <h2>
+                    ตรวจสอบสภาพยางรถยนต์<br>
+                    <span>ด้วยเทคโนโลยี AI</span>
+                </h2>
+
+                <p>
+                    ระบบต้นแบบสำหรับวิเคราะห์ความผิดปกติของยางรถยนต์
+                    ด้วยเทคโนโลยี Computer Vision
+                </p>
+
+            </div>
+
+            <div class="hero-decoration">
+                <div class="hero-circle">AI</div>
+            </div>
+
+        </section>
+
+
+        <!-- MAIN SCANNER -->
+        <section class="scanner-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">01 / INSPECTION</span>
+                    <h2>ตรวจสอบยางรถยนต์</h2>
+                    <p>อัปโหลดภาพหรือถ่ายภาพยางเพื่อเริ่มวิเคราะห์</p>
+                </div>
+
+                <span class="scanner-icon">⌕</span>
+            </div>
+
+
+            <div class="scanner-card">
+
+                <!-- UPLOAD -->
+                <div class="upload-area">
+
+                    <div class="upload-icon">📷</div>
+
+                    <h3>อัปโหลดภาพยางรถยนต์</h3>
+
+                    <p>
+                        เลือกภาพจากอุปกรณ์ หรือเปิดกล้องถ่ายภาพยาง
+                    </p>
+
+                    <label for="imageInput" class="upload-button">
+                        <span>＋</span>
+                        เลือกภาพยางรถยนต์
+                    </label>
+
+                    <input
+                        type="file"
+                        id="imageInput"
+                        accept="image/*"
+                        capture="environment"
+                    >
+
+                    <p class="upload-hint">
+                        รองรับไฟล์ JPG, JPEG และ PNG
+                    </p>
+
+                </div>
+
+
+                <!-- IMAGE PREVIEW -->
+                <div class="preview-area">
+
+                    <div class="preview-heading">
+                        <h3>ภาพตัวอย่าง</h3>
+                        <span>IMAGE PREVIEW</span>
+                    </div>
+
+                    <div class="preview-frame">
+
+                        <div class="preview-placeholder">
+                            <span>🛞</span>
+                            <p>ยังไม่มีภาพยางรถยนต์</p>
+                            <small>กรุณาเลือกภาพเพื่อแสดงตัวอย่าง</small>
+                        </div>
+
+                        <img
+                            id="preview"
+                            alt="ภาพตัวอย่างยางรถยนต์"
+                            style="display:none;"
+                        >
+
+                    </div>
+
+                    <button id="scanButton" disabled>
+                        🔍 เริ่มวิเคราะห์ด้วย AI
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ERROR MESSAGE -->
+        <div
+            id="errorMessage"
+            class="error-message"
+            style="display:none;"
+            role="alert"
+        ></div>
+
+
+        <!-- RESULTS -->
+        <section class="result-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">02 / ANALYSIS</span>
+                    <h2>ผลการตรวจสอบ</h2>
+                    <p>รายละเอียดผลการวิเคราะห์สภาพยางรถยนต์</p>
+                </div>
+            </div>
+
+
+            <section id="result" class="result">
+
+                <div class="empty">
+                    <div class="empty-icon">🔍</div>
+                    <h3>รอผลการตรวจสอบ</h3>
+                    <p>กรุณาเลือกรูปภาพหรือเลือกผลจำลองเพื่อแสดงผล</p>
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- DEMO MODE -->
+        <section class="demo-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">03 / DEMO MODE</span>
+                    <h2>ทดลองผลลัพธ์จำลอง</h2>
+                    <p>ทดสอบการแสดงผลโดยไม่ต้องเชื่อมต่อ AI Backend</p>
+                </div>
+            </div>
+
+
+            <div class="demo-card">
+
+                <div class="demo-buttons">
+
+                    <button
+                        class="green"
+                        onclick="loadMock('fake_green.json')"
+                    >
+                        <span>●</span>
+                        GREEN
+                    </button>
+
+
+                    <button
+                        class="yellow"
+                        onclick="loadMock('fake_yellow.json')"
+                    >
+                        <span>●</span>
+                        YELLOW
+                    </button>
+
+
+                    <button
+                        class="red"
+                        onclick="loadMock('fake_red.json')"
+                    >
+                        <span>●</span>
+                        RED
+                    </button>
+
+                </div>
+
+                <p class="demo-note">
+                    * ผลลัพธ์ในโหมดนี้เป็นข้อมูลจำลองสำหรับการทดสอบเว็บไซต์
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- SYSTEM INFORMATION -->
+        <section class="system-info">
+
+            <div class="system-info-card">
+                <span>AI TECHNOLOGY</span>
+                <strong>YOLO26</strong>
+            </div>
+
+            <div class="system-info-card">
+                <span>VISION SYSTEM</span>
+                <strong>Computer Vision</strong>
+            </div>
+
+            <div class="system-info-card">
+                <span>PROJECT STATUS</span>
+                <strong>Prototype Demo</strong>
+            </div>
+
+        </section>
+
+
+        <p class="note">
+            AI Tire Check — Smart Tire Inspection Prototype
+        </p>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 AI Tire Check Project</p>
+        <p>Developed for Pre-Project Demonstration</p>
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
