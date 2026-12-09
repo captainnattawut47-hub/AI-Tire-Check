@@ -1,3 +1,4 @@
+
 // =====================================
 // AI TIRE CHECK - FRONTEND JAVASCRIPT
 // =====================================
@@ -11,6 +12,7 @@ const preview = document.getElementById("preview");
 const scanButton = document.getElementById("scanButton");
 const resultBox = document.getElementById("result");
 const errorMessage = document.getElementById("errorMessage");
+const previewPlaceholder = document.querySelector(".preview-placeholder");
 
 let selectedFile = null;
 let previewURL = null;
@@ -28,6 +30,11 @@ imageInput.addEventListener("change", function () {
         selectedFile = null;
         scanButton.disabled = true;
         preview.style.display = "none";
+
+        if (previewPlaceholder) {
+            previewPlaceholder.style.display = "block";
+        }
+
         return;
     }
 
@@ -48,6 +55,11 @@ imageInput.addEventListener("change", function () {
 
     preview.src = previewURL;
     preview.style.display = "block";
+
+    // ซ่อนข้อความ Placeholder
+    if (previewPlaceholder) {
+        previewPlaceholder.style.display = "none";
+    }
 
     scanButton.disabled = false;
 
@@ -87,12 +99,10 @@ scanButton.addEventListener("click", async function () {
 
     try {
 
-        // เตรียมข้อมูลภาพ
         const formData = new FormData();
 
         formData.append("image", selectedFile);
 
-        // ส่งภาพไปยัง Flask
         const response = await fetch(API_URL, {
             method: "POST",
             body: formData
@@ -104,7 +114,6 @@ scanButton.addEventListener("click", async function () {
 
         const data = await response.json();
 
-        // แสดงผล JSON
         displayResult(data);
 
     } catch (error) {
@@ -138,7 +147,7 @@ function displayResult(data) {
 
     hideError();
 
-    const level = String(data.level || "unknown").toLowerCase();
+    const level = String(data?.level || "unknown").toLowerCase();
 
     const settings = {
         green: {
@@ -173,6 +182,7 @@ function displayResult(data) {
         level !== "unknown" &&
         data.safety_score !== null &&
         data.safety_score !== undefined &&
+        data.safety_score !== "" &&
         Number.isFinite(Number(data.safety_score));
 
     const scoreHTML = validScore
@@ -270,36 +280,65 @@ async function loadMock(fileName) {
 
     hideError();
 
-    resultBox.innerHTML = `
-        <div class="empty">
-            <p>กำลังโหลดข้อมูลจำลอง...</p>
-        </div>
-    `;
+    const mockData = {
 
-    try {
+        "fake_green.json": {
+            defects: [],
+            dot: {
+                week: 12,
+                year: 2025,
+                age_years: 1.7
+            },
+            safety_score: 95,
+            level: "green"
+        },
 
-        const response = await fetch('data/${fileName}');
+        "fake_yellow.json": {
+            defects: [
+                {
+                    type: "nail",
+                    confidence: 0.87
+                }
+            ],
+            dot: {
+                week: 25,
+                year: 2023,
+                age_years: 3.2
+            },
+            safety_score: 72,
+            level: "yellow"
+        },
 
-        if (!response.ok) {
-            throw new Error("ไม่พบไฟล์ JSON");
+        "fake_red.json": {
+            defects: [
+                {
+                    type: "bulge",
+                    confidence: 0.91
+                },
+                {
+                    type: "crack",
+                    confidence: 0.78
+                }
+            ],
+            dot: {
+                week: 8,
+                year: 2018,
+                age_years: 8.8
+            },
+            safety_score: 28,
+            level: "red"
         }
 
-        const data = await response.json();
+    };
 
-        displayResult(data);
+    const data = mockData[fileName];
 
-    } catch (error) {
-
-        console.error(error);
-
-        showError("ไม่สามารถโหลดข้อมูลจำลองได้");
-
-        resultBox.innerHTML = `
-            <div class="empty">
-                <p>กรุณาตรวจสอบไฟล์ JSON</p>
-            </div>
-        `;
+    if (!data) {
+        showError("ไม่พบข้อมูลจำลองที่ต้องการ");
+        return;
     }
+
+    displayResult(data);
 }
 
 
@@ -345,13 +384,17 @@ function escapeHTML(value) {
 
 function formatConfidence(value) {
 
+    if (value === null || value === undefined || value === "") {
+        return "-";
+    }
+
     const number = Number(value);
 
     if (!Number.isFinite(number)) {
         return "-";
     }
 
-    return '${(number * 100).toFixed(0)}%';
+    return `${(number * 100).toFixed(0)}%`;
 
 }
 
